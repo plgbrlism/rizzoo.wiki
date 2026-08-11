@@ -13,3 +13,4 @@
 - [CLI Usage](cli.md)
 - [Configuration](config.md)
 - [Templating](templating.md)
+- [Filters](filters.md)
