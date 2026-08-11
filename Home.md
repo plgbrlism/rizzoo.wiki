@@ -10,7 +10,7 @@
 </div>
 
 # Table of Content
-- [CLI Usage](cli.md)
+- [CLI Usage](https://github.com/plgbrlism/rizzoo/wiki/CLI-Usage)
 - [Configuration](config.md)
 - [Templating](templating.md)
 - [Filters](filters.md)
