@@ -11,6 +11,6 @@
 
 # Table of Content
 - [CLI Usage](https://github.com/plgbrlism/rizzoo/wiki/CLI-Usage)
-- [Configuration](config.md)
-- [Templating](templating.md)
-- [Filters](filters.md)
+- [Configuration](https://github.com/plgbrlism/rizzoo/wiki/Configuration)
+- [Templating](https://github.com/plgbrlism/rizzoo/wiki/Templating)
+- [Filters](https://github.com/plgbrlism/rizzoo/wiki/Filters)
