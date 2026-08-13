@@ -14,3 +14,4 @@
 - [Configuration](https://github.com/plgbrlism/rizzoo/wiki/Configuration)
 - [Templating](https://github.com/plgbrlism/rizzoo/wiki/Templating)
 - [Filters](https://github.com/plgbrlism/rizzoo/wiki/Filters)
+- [Collections](https://github.com/plgbrlism/rizzoo/wiki/Collections)
