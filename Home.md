@@ -9,7 +9,7 @@
    <br><br> 
 </div>
 
-# Table of Content
+# Content
 - [CLI Usage](https://github.com/plgbrlism/rizzoo/wiki/CLI-Usage)
 - [Configuration](https://github.com/plgbrlism/rizzoo/wiki/Configuration)
 - [Templating](https://github.com/plgbrlism/rizzoo/wiki/Templating)
