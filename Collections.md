@@ -18,7 +18,7 @@ These are currently being tested against real setups; expect them here (or linke
 
 ## Anatomy of one template
 
-Every template is just a file inside `~/.config/rizzoo/templates/` using the [template syntax](Template-Guide.md), referenced by a [config entry](Configuration#template-entries):
+Every template is just a file inside `~/.config/rizzoo/templates/` using the [template syntax](https://github.com/plgbrlism/rizzoo/wiki/Templating), referenced by a [config entry](Configuration#template-entries):
 
 ```toml
 [kitty]
