@@ -5,6 +5,7 @@ Templates support a ternary expression for conditional rendering:
 ```handlebars
 {{ condition ? if_true : if_false }}
 ```
+> note: whitespace between the colon(`:`) of if_true and if_false is necessary as the no whitespace means chaining to a filter.
 
 The condition determines which branch is evaluated:
 
