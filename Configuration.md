@@ -36,7 +36,7 @@ Everything is commented out by default, uncomment only what you need to use.
 | Key | Values | Default | Notes |
 |-----|--------|---------|-------|
 | `style` | `tonal-spot`, `neutral`, `vibrant`, `expressive`, `rainbow`, `fruit-salad`, `monochrome`, `fidelity`, `content` | `tonal-spot` | Material 3 style |
-| `light` | `true` / `false` | `false` | Generate light variant colors |
+| `mode` | `dark`, `light` | `dark` | Functions as `mode:` and `{{ role }}` variable |
 | `contrast` | `standard`, `medium`, `high` | `standard` | Contrast level |
 | `pick` | `0`–`3` | — | Explicitly choose a source color |
 | `prefer` | `darkness`, `lightness`, `saturation` | — | Auto-pick the source color |
