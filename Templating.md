@@ -25,6 +25,8 @@ Every Material color role is available as a hex string.
 | Group | Variables |
 |-------|-----------|
 | Core roles | `{{ primary }}`, `{{ on_primary }}`, `{{ primary_container }}`, `{{ on_primary_container }}` … `{{ surface }}`, `{{ on_surface }}`, `{{ surface_variant }}`, `{{ outline }}`, `{{ error }}`, `{{ background }}` |
+| Theme variants per/ Material token | `{{ primary_dark }}`, `{{ primary_light }}`, `{{ on_primary_dark }}`, `{{ on_primary_light }}` … (both polarities always available, regardless of mode) |
+| Mode | `{{ mode }}` — resolves to `"dark"` or `"light"` based on the active render mode |
 | Custom colors | `{{ custom_<name> }}` (from `[custom_colors]`, see [Configuration](Configuration#custom_colors)) |
 | Wallpaper | `{{ wallpaper }}` |
 
