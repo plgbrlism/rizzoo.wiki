@@ -40,7 +40,7 @@ Templates are cached after `render`; `output` writes them.
 | Flag | Description |
 |------|-------------|
 | `-S, --style <STYLE>` | choose a Material 3 style. Default `tonal-spot`. |
-| `--light` | generate light variant colors |
+| `-m, --mode <VARIANT>` | theme variant for template rendering: `dark` or `light`. Default `dark`. Functions as `{{ role }}` variable. |
 | `-t, --contrast <LEVEL>` | contrast level: `standard`, `medium`, `high`. Default `standard`. |
 
 Available styles:
@@ -99,7 +99,7 @@ Options:
   -n, --dry-run              render but skip writing or updating files anywhere
   -q, --silent               suppress process outputs
   -S, --style <STYLE>        choose a Material 3 style
-      --light                generate light variant colors
+  -m, --mode <VARIANT>       theme variant for template rendering
   -t, --contrast <LEVEL>     choose color contrast levels
   -b, --blend-style <STYLE>  blend with a second Material 3 style
       --blend-ratio <RATIO>  blend ratio 0.1 – 0.9 ( requires --blend-style )
