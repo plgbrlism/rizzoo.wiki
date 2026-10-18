@@ -1,16 +1,15 @@
 # Filter Reference
 
-Filters transform a color variable after the colon: `{{ variable:filter }}`. Filters chain with additional colons, and take arguments in parentheses. A bare `%var` argument resolves to another template variable.
+Filters transform a color variable after a colon: `{{ variable:filter }}`. Chain with more colons; arguments go in parentheses. A bare `%var` argument resolves to another template variable.
 
 ```handlebars
 {{ primary }}                          → #a6ebc3
 {{ primary:hex_raw }}                  → a6ebc3
 {{ primary:darken(0.1):saturate(0.2):hsl }}
 {{ on_surface:ensure_contrast(%surface, 4.5) }}
-{{ primary:blend(%secondary, 0.5) }}
 ```
 
-## Format conversion
+## Format
 
 | Filter | Syntax | Output |
 |--------|--------|--------|
@@ -20,7 +19,7 @@ Filters transform a color variable after the colon: `{{ variable:filter }}`. Fil
 | `hsl` | `{{ primary:hsl }}` | `hsl(150, 59%, 79%)` |
 | `hsla` | `{{ primary:hsla(0.5) }}` | `hsla(150, 59%, 79%, 0.5)` |
 
-## Component extraction
+## Components
 
 | Filter | Syntax | Output |
 |--------|--------|--------|
@@ -29,40 +28,29 @@ Filters transform a color variable after the colon: `{{ variable:filter }}`. Fil
 | `lightness` | `{{ primary:lightness }}` | `79` |
 | `r` / `g` / `b` | `{{ primary:r }}` | `166` |
 
-## Color modifiers
+## Modifiers
 
 Amounts are fractions (`0.0`–`1.0`).
 
 | Filter | Syntax | Effect |
 |--------|--------|--------|
-| `lighten` | `{{ primary:lighten(0.1) }}` | increase lightness |
-| `darken` | `{{ primary:darken(0.1) }}` | decrease lightness |
-| `saturate` | `{{ primary:saturate(0.2) }}` | increase saturation |
-| `desaturate` | `{{ primary:desaturate(0.2) }}` | decrease saturation |
+| `lighten` / `darken` | `{{ primary:lighten(0.1) }}` | adjust lightness |
+| `saturate` / `desaturate` | `{{ primary:saturate(0.2) }}` | adjust saturation |
 | `auto_lightness` | `{{ primary:auto_lightness(0.1) }}` | auto-adjust lightness |
-
-`lighten`/`darken` adjust lightness; `saturate`/`desaturate` adjust saturation.
-
-## Color transforms
-
-| Filter | Syntax | Effect |
-|--------|--------|--------|
-| `invert` | `{{ primary:invert }}` | invert the RGB channels |
+| `invert` | `{{ primary:invert }}` | invert RGB channels |
 | `grayscale` | `{{ primary:grayscale }}` | remove saturation |
 
-## Color operations
+## Operations
 
-These take a `%var` target plus an optional argument.
+Take a `%var` target and an optional argument.
 
 | Filter | Syntax | Effect |
 |--------|--------|--------|
-| `blend` | `{{ primary:blend(%secondary, 0.5) }}` | CAM16-UCS blend toward the target color. Ratio is clamped to `0.1`–`0.9`, default `0.5`. |
-| `harmonize` | `{{ primary:harmonize(%tertiary) }}` | hue-shift the color toward the target |
-| `ensure_contrast` | `{{ on_surface:ensure_contrast(%surface, 4.5) }}` | adjust lightness for a WCAG contrast ratio against the target (default `4.5`) |
+| `blend` | `{{ primary:blend(%secondary, 0.5) }}` | CAM16-UCS blend toward the target; ratio clamped `0.1`–`0.9` |
+| `harmonize` | `{{ primary:harmonize(%tertiary) }}` | hue-shift toward the target |
+| `ensure_contrast` | `{{ on_surface:ensure_contrast(%surface, 4.5) }}` | adjust lightness for a WCAG contrast ratio (default `4.5`) |
 
-### `%var` arguments
-
-A bare `%name` argument resolves to another template variable's *value* - letting you reference a second color in a filter:
+A bare `%name` argument resolves to another variable's value:
 
 ```handlebars
 {{ on_surface:ensure_contrast(%surface, 4.5) }}

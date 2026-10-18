@@ -1,16 +1,11 @@
 # Configuration
 
-rizzoo reads `~/.config/rizzoo/config.toml`. Run `rizzoo --init` to generate the default file, or `rizzoo --init-overwrite` to reset it.
+`rizzoo` reads `~/.config/rizzoo/config.toml`. Run `rizzoo --init` to generate it, or `rizzoo --init-overwrite` to reset it.
 
-Everything is commented out by default - uncomment only what you want to override. Bare scalars map to the same flags as the CLI (see [CLI Reference](CLI-Usage.md)).
-
-## Default file
+Everything is commented out by default - uncomment only what you want to override. Bare keys map to the same flags as the CLI ([CLI Reference](CLI-Usage.md)).
 
 ```toml
 # ~/.config/rizzoo/config.toml
-# See `rizzoo --help` for all available flags and values.
-# Uncomment and edit only what you want to override.
-
 # style = "tonal-spot"
 # mode = "dark"
 # contrast = "standard"
@@ -22,8 +17,7 @@ Everything is commented out by default - uncomment only what you want to overrid
 # command = "swaybg -i {{ image }} -m fill"
 
 # [custom_colors]
-# accent    = { color = "#e06c75", blend = true }
-# highlight = { color = "#61afef" }
+# accent = { color = "#e06c75", blend = true }
 
 # [alacritty]
 # template = "alacritty.tmpl"
@@ -33,13 +27,13 @@ Everything is commented out by default - uncomment only what you want to overrid
 
 ## General options
 
-| Key | Values | Default | Notes |
-|-----|--------|---------|-------|
-| `style` | `tonal-spot`, `neutral`, `vibrant`, `expressive`, `rainbow`, `fruit-salad`, `monochrome`, `fidelity`, `content` | `tonal-spot` | Material 3 style |
-| `mode` | `dark`, `light` | `dark` | Which polarity bare `{{ role }}` vars and `{{ mode }}` resolve to |
-| `contrast` | `standard`, `medium`, `high` | `standard` | Contrast level |
-| `pick` | `0`–`4` | - | Explicitly choose a source color |
-| `prefer` | `darkness`, `lightness`, `saturation` | - | Auto-pick the source color |
+| Key | Values | Default |
+|-----|--------|---------|
+| `style` | a Material 3 style (see CLI Reference) | `tonal-spot` |
+| `mode` | `dark`, `light` | `dark` |
+| `contrast` | `standard`, `medium`, `high` | `standard` |
+| `pick` | `0`–`4` | - |
+| `prefer` | `darkness`, `lightness`, `saturation` | - |
 
 `pick` and `prefer` are mutually exclusive.
 
@@ -48,11 +42,16 @@ Everything is commented out by default - uncomment only what you want to overrid
 | Key | Type | Default | Notes |
 |-----|------|---------|-------|
 | `set` | bool | `false` | Set the wallpaper on render |
-| `command` | string | `"swaybg -i {{ image }} -m fill"` | Shell command; `{{ image }}` is replaced with the wallpaper path |
+| `command` | string | `"swaybg -i {{ image }} -m fill"` | `{{ image }}` is replaced with the wallpaper path |
 
 ## `[custom_colors]`
 
-Define extra colors available in templates as `{{ custom_<name> }}`.
+Expose extra colors to templates as `{{ custom_<name> }}`.
+
+| Key | Type | Notes |
+|-----|------|-------|
+| `color` | hex string | The color to expose |
+| `blend` | bool | If `true`, blend it with the scheme |
 
 ```toml
 [custom_colors]
@@ -60,21 +59,16 @@ accent    = { color = "#e06c75", blend = true }
 highlight = { color = "#61afef" }
 ```
 
-| Key | Type | Notes |
-|-----|------|-------|
-| `color` | hex string | The color to expose |
-| `blend` | bool | If `true`, the color is blended with the scheme (CAM16-UCS) |
-
 ## Template entries
 
-Each app gets its own table. The key becomes the app name (used with `--output-only <APP>`).
+Each app gets its own table; the key is the app name used with `--output-only <APP>`.
 
 | Key | Type | Notes |
 |-----|------|-------|
 | `template` | string | Filename inside `~/.config/rizzoo/templates/` |
-| `output` | string | Path to write the rendered template to (`~` is expanded) |
-| `post_hook` | string | Shell command run after the template is written |
-| `enabled` | bool | Set `enabled = false` to skip the entry |
+| `output` | string | Where to write the rendered template (`~` is expanded) |
+| `post_hook` | string | Shell command run after writing |
+| `enabled` | bool | Set `false` to skip the entry |
 
 ```toml
 [alacritty]
@@ -88,12 +82,8 @@ output   = "~/.config/some_app/config"
 enabled  = false
 ```
 
-`post_hook` is a classic use for reloading the app after its config changes (e.g. `SIGUSR1` for alacritty).
-
-## Where templates live
-
-Templates are stored in `~/.config/rizzoo/templates/`. Create a file there and reference its basename in a template entry's `template` key.
+Templates live in `~/.config/rizzoo/templates/`; reference a file there by its basename.
 
 ## CLI precedence
 
-Command-line flags override `config.toml` values. `rizzoo --init` will warn and skip if the config file already exists - use `--init-overwrite` to force-recreate it.
+Command-line flags override `config.toml`. `--init` warns and skips if the file exists; use `--init-overwrite` to force it.

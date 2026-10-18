@@ -1,19 +1,18 @@
 # Installation
 
-## From Source (default)
+## From source
 
 ```sh
 git clone https://github.com/plgbrlism/rizzoo
 cd rizzoo
-
-# build release + install to /usr/local/bin (prefix arg optional)
-sudo ./install.sh
-
-# or just build the binary
-cargo build --release
+sudo ./install.sh          # build + install to /usr/local/bin
 ```
 
-The binary will be at `target/release/rizzoo`.
+Or just build:
+
+```sh
+cargo build --release      # binary at target/release/rizzoo
+```
 
 ## Cargo
 
@@ -21,23 +20,23 @@ The binary will be at `target/release/rizzoo`.
 cargo install rizzoo
 ```
 
-[View on crates.io](https://crates.io/crates/rizzoo)
+[crates.io/crates/rizzoo](https://crates.io/crates/rizzoo)
 
 ## Requirements
 
-- **Rust** 1.86 or newer (edition 2024).
-- Build tools (CMake / compiler toolchain) needed to compile image decoders.
+- **Rust** 1.86+ (edition 2024) when building from source.
+- A C toolchain for the image decoders.
 
-## Supported Image Formats
+## Image formats
 
 `jpg`, `jpeg`, `png`, `webp`, `bmp`, `gif`, `tiff`, `tif`.
 
 ## Platforms
 
-| Platform | Window system | Wallpaper support |
-|----------|--------------|-------------------|
-| Linux    | X11, Wayland | yes |
-| macOS    | -            | yes (via AppleScript) |
-| Windows  | -            | yes (via Win32) |
+| Platform | Wallpaper |
+|----------|-----------|
+| Linux (X11, Wayland) | yes |
+| macOS | yes (AppleScript) |
+| Windows | yes (Win32) |
 
-The wallpaper command is fully configurable in [`config.toml`](Configuration.md) - bring your own `swaybg`, `hyprpaper`, `feh`, or anything else.
+The wallpaper command is configurable in [`config.toml`](Configuration.md) - bring your own `swaybg`, `hyprpaper`, `feh`, or anything else.

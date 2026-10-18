@@ -2,7 +2,7 @@
 
 ## 1. Install
 
-See [Installation](Installation.md) for setup options.
+See [Installation](Installation.md).
 
 ## 2. Generate a config file
 
@@ -10,11 +10,11 @@ See [Installation](Installation.md) for setup options.
 rizzoo --init
 ```
 
-This writes `~/.config/rizzoo/config.toml` with sensible defaults. See [Configuration](Configuration.md) for every option.
+Writes `~/.config/rizzoo/config.toml` with defaults. See [Configuration](Configuration.md).
 
-## 3. Drop a template in place
+## 3. Add a template
 
-Templates live in `~/.config/rizzoo/templates/`. See the [Template Guide](Templating.md) for syntax.
+Templates live in `~/.config/rizzoo/templates/`. See the [Template Guide](Templating.md).
 
 ## 4. Run
 
@@ -24,57 +24,36 @@ rizzoo -i ~/Pictures/wall.jpg -r -o -p
 
 - `-i` color source (image)
 - `-r` render templates to cache
-- `-o` write rendered templates to their configured output paths
-- `-p` preview the palette table in the terminal
+- `-o` write rendered templates to their output paths
+- `-p` preview the palette
 
 ## Examples
 
-### From a hex color
-
 ```sh
+# hex color
 rizzoo -c "#7c3aed" -r -o
-```
 
-### From a URL
-
-```sh
+# URL
 rizzoo -u "https://example.com/wall.jpg" -r -o
-```
 
-### Set your wallpaper
-
-```sh
+# set the wallpaper
 rizzoo -i ~/Pictures/wall.jpg -w
-```
 
-### Auto-reload on change
-
-```sh
+# re-render on change
 rizzoo -i ~/Pictures/wall.jpg -W -r -o
-```
 
-### Light mode
-
-```sh
+# light mode
 rizzoo -i ~/Pictures/wall.jpg -r -o --mode light
-```
 
-### Interactive color picker
-
-```sh
+# interactive color picker
 rizzoo -i ~/Pictures/wall.jpg -r -o --open-picker
-```
 
-### Dry run (see what would render, write nothing)
-
-```sh
+# dry run (render, write nothing)
 rizzoo -i ~/Pictures/wall.jpg -n -p
 ```
 
-> `-n`/`--dry-run` skips rendering and linking flags (wallpaper/init).
-
 ## Next steps
 
-- Pick a source color automatically with [`-P` / `-e`](CLI-Usage#source-color-picking)
-- Blend two schemes with [`--blend-style` and `--blend-ratio`](CLI-Usage#scheme-blending)
-- Write your own templates with the [Template Guide](Templating.md)
+- Auto-pick a source color: [`-P` / `-e`](CLI-Usage#source-color-picking)
+- Blend two schemes: [`--blend-style` / `--blend-ratio`](CLI-Usage#scheme-blending)
+- Write your own: [Template Guide](Templating.md)

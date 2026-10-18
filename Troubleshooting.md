@@ -1,52 +1,42 @@
 # Troubleshooting
 
-Known issues and workarounds. Not all have fixes yet - the workaround is listed where one exists.
+Known issues and workarounds. The workaround is listed where one exists.
 
 ## AVIF image handling
 
-**Symptom:** AVIF wallpapers from a URL are re-downloaded on every run, or are saved with the wrong extension.
+AVIF wallpapers from a URL are re-downloaded every run, or saved with the wrong extension.
 
-- The download cache lookup only knows `png`, `jpg`, `jpeg`, `webp`, `gif`, `bmp` - an `.avif` URL image is never found in cache and is re-downloaded each time.
-- The magic-byte detector also has no AVIF signature (`ftyp`), so AVIF downloads fall back to a `.png` extension.
+- The download cache only knows `png`, `jpg`, `jpeg`, `webp`, `gif`, `bmp`, so an `.avif` URL is never found in cache.
+- The magic-byte detector has no AVIF (`ftyp`) signature, so the file falls back to a `.png` extension.
 
-**Workaround:** use a local `.avif` file with `-i` from a recent build, or use `png`/`webp` for URL sources.
+**Workaround:** use a local `.avif` file with `-i`, or use `png`/`webp` for URL sources.
 
 ## `--color` with shorthand hex
 
-**Symptom:** `rizzoo -c "#fff"` or `#rrggbbaa` silently fails / is ignored.
-
-Only 6-character hex (`#ffffff`) is accepted. Use the full form.
+`rizzoo -c "#fff"` or `#rrggbbaa` is ignored. Only 6-character hex (`#ffffff`) is accepted.
 
 ## Template parse errors are silent
 
-**Symptom:** a template renders empty output with no error message.
-
-A template file that fails to parse produces an empty render - no error is logged. Double-check your syntax and variables against the [Template Guide](Templating.md).
+A template that fails to parse renders empty with no error. Check your syntax against the [Template Guide](Templating.md).
 
 ## Blend ratio clamps silently in templates
 
-**Symptom:** `blend(%color, 0.0)` or `blend(%color, 1.0)` doesn't produce a full/no blend at the ends.
-
-The template-level `blend` filter clamps its ratio to `0.1`–`0.9` without warning. The CLI `--blend-ratio` validates its bound and errors loudly - use that when you need exact ends.
+`blend(%color, 0.0)` / `blend(%color, 1.0)` don't reach the ends: the template `blend` filter clamps its ratio to `0.1`–`0.9` without warning. The CLI `--blend-ratio` validates and errors loudly - use it when you need exact ends.
 
 ## `ensure_contrast` can miss extreme ratios
 
-**Symptom:** `ensure_contrast(%surface, 7.0)` sometimes still reports a shortfall.
-
-The filter walks lightness in 5% steps (up to 20 iterations) instead of converging with a binary search, so edge cases near lightness 0 or 100 may not reach the exact target.
-
-**Workaround:** nudge with `lighten`/`darken` after `ensure_contrast`, or pick a slightly lower ratio.
+The filter walks lightness in 5% steps (up to 20 iterations) rather than a binary search, so edge cases near lightness 0 or 100 may not reach the exact target. Nudge with `lighten`/`darken` afterward, or pick a slightly lower ratio.
 
 ## Wallpaper not changing
 
-- Check that the wallpaper `command` in [`config.toml`](Configuration#wallpaper) is correct - `{{ image }}` must be in the command.
-- The swaybg wrapper is fire-and-forget: it kills any existing `swaybg` before spawning. If the new spawn fails you're left with no wallpaper - invoke `-w` again after fixing the command.
+- Check the wallpaper `command` in [`config.toml`](Configuration#wallpaper) - it must contain `{{ image }}`.
+- The swaybg wrapper kills any existing `swaybg` before spawning; if the new spawn fails you're left with no wallpaper. Fix the command and run `-w` again.
 
-## macOS / Windows wallpaper quirk
+## macOS / Windows wallpaper quirks
 
-- **macOS:** wallpaper paths with backticks or `$()` may break the AppleScript call. Keep paths simple.
-- **Linux:** wallpaper detection shells out to `which`, which isn't POSIX-standard - on minimal systems its absence can cause a false "not found".
+- **macOS:** paths with backticks or `$()` may break the AppleScript call - keep paths simple.
+- **Linux:** detection shells out to `which`; on minimal systems its absence can cause a false "not found".
 
 ## Live reload not triggering
 
-`-W`/`--watch` renders when files change. If nothing happens, confirm you passed the flag and that a template entry is configured so there's something to re-render.
+`-W`/`--watch` renders on file change. Confirm you passed the flag and that a template entry is configured.
